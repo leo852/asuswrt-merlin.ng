@@ -1,5 +1,24 @@
-asuswrt-merlin New Gen (version 382.xx and higher)
-==================================================
+RT-AC68U 386.14 security maintenance fork
+==========================================
+
+This is an unofficial, narrowly scoped maintenance fork of
+[Asuswrt-Merlin](https://github.com/RMerl/asuswrt-merlin.ng) for the EOL
+RT-AC68U V1-V3 platform.  It keeps Merlin's `386.14_2` base and backports
+reviewable security fixes without attempting a broad component or feature
+upgrade.
+
+The source-release convention is `386.14_2-leoN`; matching firmware artifacts
+are named `RT-AC68U_386.14_2-leoN.trx`.  The first source release is
+`386.14_2-leo1`.  See [SECURITY-BACKPORTS.md](SECURITY-BACKPORTS.md) for the
+patch provenance, limitations, reproducible build procedure, checksums, and
+hardware-validation status.
+
+This firmware is not an official ASUS or Asuswrt-Merlin release.  Keep a stock
+ASUS recovery image available and do not install it on any model outside the
+documented hardware scope.
+
+Upstream README
+---------------
 
 #### Support is available via the forums at [SNBForums](https://www.snbforums.com/forums/asuswrt-merlin.42/).
 

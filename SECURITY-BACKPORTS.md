@@ -57,7 +57,8 @@ Ubuntu 18.04 container supplied by `build-ac68u.sh`.  The local toolchain is
 excluded from Git and must be checked out as `am-toolchains/` from
 <https://github.com/RMerl/am-toolchains>.
 
-Validated artifact, built from commit `fca5598b761239b34ccdb7aeda8e2a68739d2969`:
+Validated developer artifact, built from commit
+`fca5598b761239b34ccdb7aeda8e2a68739d2969`:
 
 - File: `../builds/patched/RT-AC68U_386.14_2-gfca5598b76.trx`
 - Size: `36,298,752` bytes
@@ -73,7 +74,17 @@ Validated artifact, built from commit `fca5598b761239b34ccdb7aeda8e2a68739d2969`
 The unmodified local baseline image is retained under `../builds/baseline/`
 with SHA-256 `d41596ce7f466d8990f29f1055ee507c72451068f4c9dd5c4a4ca37b8596363e`.
 
-No router was flashed during development or validation.  Hardware boot,
-wireless, upgrade-path, and rollback testing remain required before treating
-this as suitable for routine use.  Keep ASUS stock `386_52102` and the recovery
-procedure available before any test flash.
+## Hardware validation
+
+The developer artifact was accepted by the stock ASUS `firmware_check` utility
+and flashed through the normal `restart_upgrade` service on an RT-AC68U V3.
+After reboot, the router reported `ASUSWRT-Merlin RT-AC68U
+386.14_2-gfca5598b76`; its existing NVRAM configuration was retained, both
+wireless radios came up, WAN and DNS connectivity succeeded, the HTTP and HTTPS
+administration services responded, and the current boot log contained no
+flash, JFFS, or kernel errors.  No factory reset was performed.
+
+This is one-device validation, not a compatibility guarantee.  The public
+source-release convention is `386.14_2-leoN`, with matching artifacts named
+`RT-AC68U_386.14_2-leoN.trx`.  Keep ASUS stock `386_52102` and the recovery
+procedure available before installing any release build.
