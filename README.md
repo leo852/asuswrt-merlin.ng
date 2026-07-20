@@ -8,8 +8,10 @@ reviewable security fixes without attempting a broad component or feature
 upgrade.
 
 The source-release convention is `386.14_2-leoN`; matching firmware artifacts
-are named `RT-AC68U_386.14_2-leoN.trx`.  The first source release is
-`386.14_2-leo1`.  See [SECURITY-BACKPORTS.md](SECURITY-BACKPORTS.md) for the
+are named `RT-AC68U_386.14_2-leoN.trx`.  Developer builds use Merlin's
+`-g<commit>` suffix; clean release builds use
+`CLEAN_BUILD=1 RELEASE_SUFFIX=leoN ./build-ac68u.sh`.
+See [SECURITY-BACKPORTS.md](SECURITY-BACKPORTS.md) for the
 patch provenance, limitations, reproducible build procedure, checksums, and
 hardware-validation status.
 
