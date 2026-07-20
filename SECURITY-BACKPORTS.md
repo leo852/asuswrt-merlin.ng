@@ -45,6 +45,18 @@ Upstream review records: [PR 884](https://github.com/RMerl/asuswrt-merlin.ng/pul
   freeing a block chain a second time after `blockdata_expand()` has already
   freed it on failure.  The bundled dnsmasq remains version 2.90 to avoid a
   high-risk wholesale component upgrade on this EOL platform.
+- The `leo2` maintenance update backports the bounded `sscanf()` calls from
+  Merlin commit `ad3197e945a2`, preventing oversized system-information fields
+  from overflowing the HTTP server's result buffer.
+- The MiniUPnPd heap-overflow and XML boundary fixes from Merlin commit
+  `2084a85dd0d` are backported without upgrading the complete daemon.  The
+  vulnerable hostname resolution is redirected into an
+  `INET6_ADDRSTRLEN`-sized buffer, and every existing call site uses the fixed
+  interface.
+- AiCloud/WebDAV is disabled for the RT-AC68U target, following the hardening
+  decision in Merlin commit `ab2d51cd1e79`.  This intentionally removes a
+  historically vulnerable remote-access feature from this security-focused
+  build.
 
 References: [ASUS security advisories](https://www.asus.com/security-advisory/),
 [CVE-2026-11851](https://www.cve.org/CVERecord?id=CVE-2026-11851), and
