@@ -29,4 +29,4 @@ docker run --rm \
     --volume "${repo_dir}:/workspace" \
     --workdir /workspace/release/src-rt-6.x.4708 \
     "${image_name}" \
-    bash -lc 'toolchain=/am-toolchains/brcm-arm-sdk/hndtools-arm-linux-2.6.36-uclibc-4.5.3; export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${toolchain}/bin"; export LD_LIBRARY_PATH="${toolchain}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"; make BUILDREV="${BUILDREV}" rt-ac68u'
+    bash -lc 'toolchain=/am-toolchains/brcm-arm-sdk/hndtools-arm-linux-2.6.36-uclibc-4.5.3; export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${toolchain}/bin"; export LD_LIBRARY_PATH="${toolchain}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"; make rt-ac68u'
